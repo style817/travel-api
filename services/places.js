@@ -16,7 +16,13 @@ export async function getPlace(id) {
 export async function addPlace({ name, city }) {
   if (!name || !city) throw httpError(400, '名稱與城市都要填')
   const places = await read('places')
-  const place = { id: crypto.randomUUID(), name, city }
+  const place = {
+  id: crypto.randomUUID(),
+  name,
+  city,
+  createdAt: new Date().toString()
+}
+///toISOString() 零區時間 toString() 會是 GMT+8
   await write('places', [...places, place])
   return place
 }
